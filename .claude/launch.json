@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bulwar",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd / && exec python3 -m http.server 8000 -d /Users/artyne/Downloads/bulwar-landing"],
+      "port": 8000
+    }
+  ]
+}
