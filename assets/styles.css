@@ -300,11 +300,13 @@ footer { padding: 56px 0 120px; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .hero-grid { grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
-  .hero-island { height: 210px; }
-  .hero-text { gap: 16px; }
-  .hero-text .bar { width: 2px; }
-  .hero-cta .btn { flex: 1 1 100%; }
+  .hero { padding-top: 36px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  .hero-island { height: 170px; justify-self: center; }
+  .hero-text { width: 100%; gap: 16px; }
+  .lockup { width: 100%; }
+  .wordmark { width: 100%; font-size: clamp(42px, 13.5vw, 52px); text-align: left; }
+  .stretch { max-width: 100%; }
   .svc summary { grid-template-columns: 36px 1fr auto; gap: 12px; }
   .svc-body { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
   .svc-body > .spacer { display: none; }
