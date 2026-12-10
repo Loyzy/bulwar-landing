@@ -140,13 +140,8 @@ section.block { padding: clamp(64px, 10vw, 120px) 0; border-bottom: 1px solid va
 .facts dl div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 .facts dt { color: var(--muted); font-size: 15px; }
 .facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.facts .btn { width: 100%; }
-
-.subtopics { display: grid; gap: 36px; }
-.subtopic { display: grid; gap: 18px; }
-.subtopic + .subtopic { padding-top: 36px; border-top: 1px dashed var(--line); }
-.subtopic h4 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(19px, 2.4vw, 22px); letter-spacing: 0.04em; display: flex; align-items: baseline; gap: 12px; }
-.subtopic h4 .mono { color: var(--copper); font-size: 12px; }
+.facts dd[data-price] { white-space: pre-line; }
+.try-notice { display: block; margin-top: 12px; color: var(--copper); font-weight: 500; }
 
 /* Преимущества */
 .adv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
