@@ -7,7 +7,7 @@ const STUDIO = {
   whatsapp: '79990700369',   // номер WhatsApp только цифрами
   max: '',         // ссылка на профиль в MAX: Настройки → «Пригласить друзей» → «Скопировать ссылку»
   maxPhone: '+7 999 070-03-69',  // пока ссылки на профиль нет: номер, по которому вас находят в MAX
-  instagram: '',   // имя пользователя Instagram без @
+  instagram: 'https://www.instagram.com/bulwar_detail?lqvp=MTV6c2NtcTF3cGoybw==',   // ссылка на профиль Instagram
   phone: '+7 999 070-03-69',  // телефон для показа на сайте, например '+7 900 123-45-67'
 
   hours: { open: 10, close: 19, daysOff: [] },  // daysOff — выходные: 0 вс, 1 пн, 2 вт, 3 ср, 4 чт, 5 пт, 6 сб
@@ -15,19 +15,19 @@ const STUDIO = {
 
   // Цена «от» в рублях. null — на сайте будет «после осмотра».
   prices: {
-    'Полировка кузова': null,
-    'Полировка стёкол': null,
-    'Керамика и защита': null,
-    'Химчистка салона': null,
-    'Тонировка и оклейка': null,
+    'Полировка кузова': 'Лёгкая — от 15 000 ₽; средняя — от 25 000 ₽; глубокая — от 35 000 ₽',
+    'Полировка стёкол': 'от 5 000 ₽',
+    'Керамика и защита': 'от 10 000 ₽ / слой',
+    'Химчистка салона': 'от 27 000 ₽',
+    'Тонировка и оклейка': '2 800 ₽',
     'Реставрация кожи и пластика': null
   },
   // Срок работ, например '1–3 дня'. Пусто — строка «Срок» не показывается.
   terms: {
-    'Полировка кузова': '',
-    'Полировка стёкол': '',
+    'Полировка кузова': '1–4 дня',
+    'Полировка стёкол': '1 день',
     'Керамика и защита': '',
-    'Химчистка салона': '',
+    'Химчистка салона': '2–4 дня',
     'Тонировка и оклейка': '',
     'Реставрация кожи и пластика': ''
   },
@@ -46,7 +46,7 @@ const STUDIO = {
     tg: !STUDIO.telegram ? '' : /^\+?[\d\s()-]+$/.test(STUDIO.telegram) ? 'https://t.me/+' + STUDIO.telegram.replace(/\D/g, '') : 'https://t.me/' + STUDIO.telegram.replace(/^@/, ''),
     wa: STUDIO.whatsapp ? 'https://wa.me/' + STUDIO.whatsapp.replace(/\D/g, '') : '',
     max: STUDIO.max || '',
-    ig: STUDIO.instagram ? 'https://instagram.com/' + STUDIO.instagram.replace(/^@/, '') : ''
+    ig: STUDIO.instagram ? (/^https?:\/\//i.test(STUDIO.instagram) ? STUDIO.instagram : 'https://instagram.com/' + STUDIO.instagram.replace(/^@/, '')) : ''
   };
   // Пока не указан ни один контакт, сайт работает в демо-режиме: всё видно, заявки не уходят
   const maxByPhone = !links.max && STUDIO.maxPhone ? STUDIO.maxPhone : '';
@@ -81,7 +81,13 @@ const STUDIO = {
   let anyPrice = false;
   $$('[data-price]').forEach((el) => {
     const p = STUDIO.prices[el.dataset.price];
-    if (typeof p === 'number' && p > 0) { el.textContent = 'от ' + new Intl.NumberFormat('ru-RU').format(p) + ' ₽'; anyPrice = true; }
+    if (typeof p === 'string' && p.trim()) {
+      el.textContent = p;
+      anyPrice = true;
+    } else if (typeof p === 'number' && p > 0) {
+      el.textContent = 'от ' + new Intl.NumberFormat('ru-RU').format(p) + ' ₽';
+      anyPrice = true;
+    }
   });
   $$('[data-term]').forEach((el) => {
     const t = STUDIO.terms[el.dataset.term];
