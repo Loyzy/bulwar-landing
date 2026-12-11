@@ -41,6 +41,21 @@ const STUDIO = {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = (n) => String(n).padStart(2, '0');
 
+  const top = document.querySelector('.top');
+  const nav = document.querySelector('.nav');
+  if (nav) {
+    const burger = document.createElement('button');
+    burger.type = 'button'; burger.className = 'burger'; burger.id = 'burger';
+    burger.setAttribute('aria-label', 'Открыть меню'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-controls', 'nav');
+    burger.innerHTML = '<span></span><span></span><span></span>';
+    nav.before(burger);
+    const setMenu = (open) => { burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); nav.classList.toggle('is-open', open); };
+    burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  }
+  const updateHeader = () => { if (top) top.classList.toggle('is-scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', updateHeader, { passive: true }); updateHeader();
+
   /* ── Контакты ─────────────────────────────────────────── */
   const links = {
     tg: !STUDIO.telegram ? '' : /^\+?[\d\s()-]+$/.test(STUDIO.telegram) ? 'https://t.me/+' + STUDIO.telegram.replace(/\D/g, '') : 'https://t.me/' + STUDIO.telegram.replace(/^@/, ''),
