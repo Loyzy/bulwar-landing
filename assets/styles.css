@@ -363,8 +363,9 @@ footer { padding: 56px 0 120px; }
   .burger { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--line); background: var(--bg); color: var(--text); opacity: 0; pointer-events: none; transform: translateX(8px); transition: opacity .2s ease, transform .2s ease, background .2s ease, border-color .2s ease; }
   .burger span { display: block; width: 18px; height: 1.5px; background: currentColor; }
 
-  .nav { display: flex; align-items: center; gap: 8px; }
-  .nav a.link { display: block; font-size: 11px; line-height: 1.2; color: var(--muted); text-decoration: none; }
+  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 4px 8px; }
+  .nav a.link { display: block; font-size: 10px; line-height: 1.2; text-align: center; color: var(--muted); text-decoration: none; }
+  .nav a[href="#why"] { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; text-align: left; font-size: 11px; }
 
   .top.is-scrolled { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
   .top.is-scrolled .progress { opacity: 0; }
