@@ -353,7 +353,12 @@ footer { padding: 56px 0 120px; }
   .top .brand { gap: 6px; }
   .top .brand span { display: none; }
   .top .brand .isl { height: 36px; }
-  .top .social { display: none; }
+  .top .social { display: flex; align-items: center; gap: 0; }
+  .top .social #soc-tg,
+  .top .social #soc-wa,
+  .top .social #soc-max { display: none; }
+  .top .social #soc-ig { width: 32px; height: 32px; }
+  .top .social #soc-ig svg { width: 17px; height: 17px; }
 
   .burger { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--line); background: var(--bg); color: var(--text); opacity: 0; pointer-events: none; transform: translateX(8px); transition: opacity .2s ease, transform .2s ease, background .2s ease, border-color .2s ease; }
   .burger span { display: block; width: 18px; height: 1.5px; background: currentColor; }
