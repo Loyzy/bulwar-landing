@@ -384,3 +384,7 @@ footer { padding: 56px 0 120px; }
   .nav { gap: 5px; }
   .nav a.link { font-size: 10px; }
 }
+
+.consent { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; color: var(--muted); font-size: 13px; line-height: 1.45; cursor: pointer; }
+.consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--copper); }
+.consent input[aria-invalid="true"] { outline: 2px solid var(--copper); outline-offset: 3px; }

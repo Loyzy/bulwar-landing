@@ -675,6 +675,7 @@ const STUDIO = {
   const form = $('bookForm');
   const tg = $('sendTg'), wa = $('sendWa'), mx = $('sendMax'), note = $('formNote');
   const name = $('f-name'), phone = $('f-phone');
+  const consent = $('f-consent');
   const NOTE_IDLE = note.textContent;
   const val = (id) => $(id).value.trim();
   const phoneDigits = () => { const d = phone.value.replace(/\D/g, ''); return /^[78]/.test(d) ? d.slice(1) : d; };
@@ -704,12 +705,13 @@ const STUDIO = {
     return lines.join('\n');
   }
   function valid(mark) {
-    const badName = !name.value.trim(), badPhone = phoneDigits().length !== 10;
+    const badName = !name.value.trim(), badPhone = phoneDigits().length !== 10, badConsent = !consent.checked;
     if (mark) {
       name.setAttribute('aria-invalid', String(badName));
       phone.setAttribute('aria-invalid', String(badPhone));
+      consent.setAttribute('aria-invalid', String(badConsent));
     }
-    return !badName && !badPhone;
+    return !badName && !badPhone && !badConsent;
   }
   function say(text, isErr) { note.textContent = text; note.classList.toggle('err', !!isErr); }
   function update() {
@@ -733,7 +735,7 @@ const STUDIO = {
   senders.forEach((s) => s.el.addEventListener('click', (e) => {
     if (!valid(true)) {
       e.preventDefault();
-      say('Укажите имя и телефон из 10 цифр, чтобы мы могли с вами связаться.', true);
+      say(!consent.checked ? 'Подтвердите согласие на обработку персональных данных и укажите имя и телефон.' : 'Укажите имя и телефон из 10 цифр, чтобы мы могли с вами связаться.', true);
       (name.value.trim() ? phone : name).focus();
       return;
     }
@@ -756,10 +758,10 @@ const STUDIO = {
 
   // Черновик заявки хранится только в браузере посетителя
   const DRAFT = 'bulwar-draft';
-  const FIELDS = ['f-name', 'f-phone', 'f-car', 'f-service'];
+  const FIELDS = ['f-name', 'f-phone', 'f-car', 'f-service', 'f-consent'];
   function saveDraft() {
     try {
-      const d = {}; FIELDS.forEach((id) => { d[id] = $(id).value; });
+      const d = {}; FIELDS.forEach((id) => { const el = $(id); d[id] = el.type === 'checkbox' ? el.checked : el.value; });
       localStorage.setItem(DRAFT, JSON.stringify(d));
     } catch (e) {}
   }
@@ -772,8 +774,9 @@ const STUDIO = {
     const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
     if (d) {
       FIELDS.forEach((id) => {
-        if (typeof d[id] !== 'string' || !d[id]) return;
-        $(id).value = d[id];
+        const el = $(id); if (!el) return;
+        if (el.type === 'checkbox') el.checked = d[id] === true;
+        else if (typeof d[id] === 'string' && d[id]) el.value = d[id];
       });
       if (!service.value) service.selectedIndex = 0;
     }
